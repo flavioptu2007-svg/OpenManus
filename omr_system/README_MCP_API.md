@@ -9,7 +9,8 @@ Este documento cobre as duas peças novas do sistema OMR:
    agentes de IA.
 
 > Autenticação: **X-API-Key** (header `X-API-Key`) **ou JWT** (login
-> `admin` / `admin123`). A API key é lida da variável de ambiente
+> `admin` / `admin123` em desenvolvimento; em produção, a senha é
+> `OMR_ADMIN_PASSWORD`). A API key é lida da variável de ambiente
 > `GABARITOS_API_KEY` — nunca fica em código.
 
 ---
