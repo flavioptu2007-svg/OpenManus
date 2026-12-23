@@ -4,8 +4,9 @@ import logging
 import os
 
 from flask import Flask
+from sqlalchemy.exc import IntegrityError
 
-from app.config import config_by_name
+from app.config import config_by_name, validar_producao
 from app.extensions import cache, db, jwt, limiter, migrate
 from app.middleware.error_handlers import register_error_handlers
 
@@ -20,6 +21,8 @@ logger = logging.getLogger(__name__)
 def create_app(config_name: str = "default") -> Flask:
     app = Flask(__name__)
     app.config.from_object(config_by_name[config_name])
+    if config_name == "production":
+        validar_producao(app.config)
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
     # Extensões
     db.init_app(app)
@@ -65,10 +68,14 @@ def create_app(config_name: str = "default") -> Flask:
             seed_questoes()
         if not User.query.filter_by(username="admin").first():
             admin = User(username="admin", email="admin@escola.gov.br", is_admin=True)
-            admin.password = "admin123"
+            admin.password = app.config["OMR_ADMIN_PASSWORD"]
             db.session.add(admin)
-            db.session.commit()
-            logger.info("Usuário admin criado.")
+            try:
+                db.session.commit()
+                logger.info("Usuário admin criado.")
+            except IntegrityError:
+                # api e worker sobem juntos: o outro processo já criou o admin.
+                db.session.rollback()
 
     logger.info(f"App v3.0.0 inicializado | config={config_name}")
     return app

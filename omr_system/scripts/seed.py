@@ -25,7 +25,7 @@ def seed():
             is_admin=True,
             is_active=True,
         )
-        admin.password = "admin123"
+        admin.password = app.config["OMR_ADMIN_PASSWORD"]
         db.session.add(admin)
 
         # Criar prova de exemplo
@@ -67,9 +67,7 @@ def seed():
             db.session.add(report)
 
         db.session.commit()
-        print(
-            f"✅ Dados criados: admin (admin:admin123), 1 prova com 5 questões, 5 CP reports."
-        )
+        print(f"✅ Dados criados: usuário admin, 1 prova com 5 questões, 5 CP reports.")
 
 
 if __name__ == "__main__":

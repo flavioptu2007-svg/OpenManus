@@ -9,11 +9,11 @@ services:
     environment:
       FLASK_ENV: production
       REDIS_URL: redis://redis:6379/0
-      DATABASE_URL: sqlite:///data/app.db
+      DATABASE_URL: sqlite:////app/data/app.db
     depends_on:
       - redis
     volumes:
-      - uploads:/app/uploads
+      - uploads:/app/app/uploads
       - api_data:/app/data
 
   worker:
@@ -23,11 +23,11 @@ services:
     environment:
       FLASK_ENV: production
       REDIS_URL: redis://redis:6379/0
-      DATABASE_URL: sqlite:///data/app.db
+      DATABASE_URL: sqlite:////app/data/app.db
     depends_on:
       - redis
     volumes:
-      - uploads:/app/uploads
+      - uploads:/app/app/uploads
       - api_data:/app/data
 
   redis:

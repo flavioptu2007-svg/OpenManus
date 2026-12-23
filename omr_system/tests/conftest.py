@@ -10,10 +10,9 @@ from app import create_app
 @pytest.fixture(scope="module")
 def app():
     """Create a Flask app configured for testing."""
-    app = create_app()
+    app = create_app("testing")
     app.config.update(
         TESTING=True,
-        SQLALCHEMY_DATABASE_URI="sqlite:///:memory:",
         UPLOAD_FOLDER=tempfile.mkdtemp(),
         WTF_CSRF_ENABLED=False,
     )
